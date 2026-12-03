@@ -41,7 +41,7 @@ Claude muestra un menú con dos preguntas. Tus estadísticas de Claude Code se i
 - **Chats de claude.ai**: Claude busca tu exportación en Descargas; si no está, te explica cómo pedirla (ver [abajo](#suma-tus-chats-de-claudeai)).
 - **Ocultar el costo**: no muestra cuánto costaría tu uso a precio de API.
 
-**Paleta de colores** (elige una): jade, atardecer, océano, uva o grafito.
+**Paleta de colores** (elige una): naranja (por defecto), jade, atardecer, océano, uva o grafito.
 
 ### 4. Mira tu historia
 
@@ -63,7 +63,7 @@ Pasa todo de una vez, en cualquiera de los cuatro idiomas:
 
 - Un año de 4 cifras elige el año (por defecto, el actual).
 - `es`, `en`, `pt` o `fr` elige el idioma; si no, se usa el tuyo.
-- `jade`, `atardecer`, `océano`, `uva` o `grafito` elige la paleta.
+- `naranja`, `jade`, `atardecer`, `océano`, `uva` o `grafito` elige la paleta.
 - Cualquier otra palabra es el nombre del saludo.
 
 ### Suma tus chats de claude.ai
@@ -77,9 +77,9 @@ Si sólo quieres un resumen de tus chats sin exportar nada, claude.ai tiene uno 
 
 ## Idiomas y paletas
 
-Inglés, español, portugués y francés. Cinco paletas: jade, atardecer, océano, uva y grafito.
+Inglés, español, portugués y francés. Seis paletas: naranja (por defecto), jade, atardecer, océano, uva y grafito.
 
-![La tarjeta en las cinco paletas](docs/palettes.png)
+![La tarjeta en las seis paletas](docs/palettes.png)
 
 ![La misma historia en español, portugués y francés](docs/languages.png)
 

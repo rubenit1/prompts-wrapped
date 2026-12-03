@@ -41,7 +41,7 @@ Claude shows a menu with two questions. Your Claude Code stats are always includ
 - **claude.ai chats**: Claude looks for your data export in Downloads; if it is not there, it explains how to request it (see [below](#add-your-claudeai-chats)).
 - **Hide the cost**: does not show what your usage would cost at API prices.
 
-**Color palette** (pick one): jade, sunset, ocean, grape or graphite.
+**Color palette** (pick one): orange (default), jade, sunset, ocean, grape or graphite.
 
 ### 4. Watch your story
 
@@ -63,7 +63,7 @@ Pass everything at once, in any of the four languages:
 
 - A 4-digit number picks the year (default: the current one).
 - `en`, `es`, `pt` or `fr` picks the language; otherwise yours is used.
-- `jade`, `sunset`, `ocean`, `grape` or `graphite` picks the palette.
+- `orange`, `jade`, `sunset`, `ocean`, `grape` or `graphite` picks the palette.
 - Any other word is the name for the greeting.
 
 ### Add your claude.ai chats
@@ -77,9 +77,9 @@ If you just want a summary of your chats without exporting anything, claude.ai h
 
 ## Languages and palettes
 
-English, Spanish, Portuguese and French. Five palettes: jade, sunset, ocean, grape and graphite.
+English, Spanish, Portuguese and French. Six palettes: orange (default), jade, sunset, ocean, grape and graphite.
 
-![The card in the five palettes](docs/palettes.png)
+![The card in the six palettes](docs/palettes.png)
 
 ![The same story in Spanish, Portuguese and French](docs/languages.png)
 

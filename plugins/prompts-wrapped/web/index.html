@@ -89,6 +89,13 @@ body { display: grid; place-items: center; overflow: hidden; }
 .c-pink { background: var(--pink); color: var(--dark); }
 .c-deep { background: var(--deep); color: #fff; }
 .c-line { border: .5cqw solid rgba(243,238,230,.35); color: var(--cream); }
+/* light card (orange palette): white background, dark text */
+.card.light { background: var(--cream); }
+.card.light .head, .card.light .cardfoot { color: var(--dark); }
+.card.light .badge { background: var(--dark); color: var(--cream); }
+.card.light .c-cream { background: #F4EBE3; }
+.card.light .c-line { border-color: rgba(28,21,18,.14); color: var(--dark); }
+.card.light .head .t em { color: var(--red); }
 .span2 { grid-column: span 2; }
 .span3 { grid-column: span 3; }
 .langbar { display: flex; height: 3cqw; border-radius: 2cqw; overflow: hidden; margin: 2cqw 0; }
@@ -261,10 +268,11 @@ const THEMES = {
   sunset:   { cream: '#FBF1E6', red: '#D9573B', deep: '#8E2C1D', dark: '#1E1412', pink: '#F6B94A', glow: '#F08A5D', orbHi: '#FFD0B0', orbLo: '#5A1A10', extra: '#6C8EAD' },
   ocean:    { cream: '#EEF4F8', red: '#2A6FDB', deep: '#173F80', dark: '#0F1724', pink: '#7FE0D0', glow: '#5B95F0', orbHi: '#BBD6FF', orbLo: '#0E2650', extra: '#F28C6B' },
   grape:    { cream: '#F5F0FA', red: '#7B4FD6', deep: '#47288A', dark: '#17121F', pink: '#FF8FB8', glow: '#A07FF0', orbHi: '#DCCBFF', orbLo: '#2A1758', extra: '#F2C14E' },
+  orange:   { cream: '#FFFBF7', red: '#E8702A', deep: '#A8461A', dark: '#1C1512', pink: '#FFD2B3', glow: '#F59A5E', orbHi: '#FFE0CC', orbLo: '#5E260C', extra: '#3D7EA6', lightCard: true },
   graphite: { cream: '#F2F2F0', red: '#4A4A48', deep: '#262625', dark: '#111111', pink: '#D4FF3A', glow: '#6E6E6B', orbHi: '#CFCFCB', orbLo: '#1A1A1A', extra: '#8A8A86' },
 };
-const THEME = THEMES[new URLSearchParams(location.search).get('theme')] || THEMES[S.theme] || THEMES.jade;
-for (const [k, v] of Object.entries(THEME)) document.documentElement.style.setProperty('--' + k, v);
+const THEME = THEMES[new URLSearchParams(location.search).get('theme')] || THEMES[S.theme] || THEMES.orange;
+for (const [k, v] of Object.entries(THEME)) if (typeof v === 'string') document.documentElement.style.setProperty('--' + k, v);
 
 const LANG = (() => {
   const want = [new URLSearchParams(location.search).get('lang'), S.lang, navigator.language].filter(Boolean);
@@ -297,7 +305,7 @@ const outM = fmtDec(S.tokens.output / 1e6);
 const novels = fmtDec(S.wordsTyped / 80000);
 const modelTotal = Object.values(S.models).reduce((a, b) => a + b, 0);
 const [favModel, favCount] = Object.entries(S.models)[0] || ['Claude', 0];
-const LANG_COLORS = ['var(--red)', 'var(--pink)', 'var(--cream)', 'var(--extra)', '#7A776F'];
+const LANG_COLORS = ['var(--red)', 'var(--pink)', THEME.lightCard ? '#3A3330' : 'var(--cream)', 'var(--extra)', '#9A948E'];
 const tokB = fmtDec(S.tokens.total / 1e9);
 const levelName = T.levels[S.level] || S.level;
 const toolName = k => T.tools[k] || k;
@@ -415,8 +423,8 @@ const slides = [
     <p class="big pop" style="--d:.3s;font-size:22cqw">${levelName}</p>
     <p class="serif-lead a" style="--d:.9s;margin-top:4cqw">${T.levelLead(fmt(Math.round(S.activeHours)), fmt(S.prompts), fmt(S.projects))}</p>
     <div class="grow"></div>`],
-  ['dark', 'var(--cream)', 0, `
-    <div class="card" id="card">
+  [THEME.lightCard ? 'cream' : 'dark', THEME.lightCard ? 'var(--dark)' : 'var(--cream)', 0, `
+    <div class="card${THEME.lightCard ? ' light' : ''}" id="card">
       <div class="head a"><div style="display:flex;align-items:center;gap:2.4cqw"><div style="width:12cqw">${bot('happy')}</div><p class="t">${T.my} <em>${S.year}</em></p></div><span class="badge">${levelName}</span></div>
       <div class="tile c-red span2 pop" style="--d:.1s"><p class="k">${T.cMsgs}</p><p class="v" style="font-size:17cqw">${fmt(S.prompts)}</p><p class="s">${fmt(S.wordsTyped)} ${T.cWords}${C && C.messages ? ` · ${T.plusChats(fmt(S.chats.messages))}` : ''}</p></div>
       <div class="tile c-pink pop" style="--d:.2s"><p class="k">${T.cStreak}</p><p class="v">${S.longestStreak}</p><p class="s">${T.cDays}</p></div>

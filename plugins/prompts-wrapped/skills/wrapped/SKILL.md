@@ -40,7 +40,7 @@ Words may come in any of the four languages.
 - `chats` asks to add the claude.ai chats.
 - `no-cost`, `sin-costo`, `sem-custo` or `sans-cout` hides the cost (`--no-cost`).
 - `en`, `es`, `pt` or `fr` sets the language.
-- A palette name picks it (`--theme`): `jade`; `sunset`/`atardecer`/`pôr-do-sol`/`coucher`; `ocean`/`océano`/`oceano`/`océan`; `grape`/`uva`/`raisin`; `graphite`/`grafito`. Default `jade`.
+- A palette name picks it (`--theme`): `orange`/`naranja`/`laranja`; `jade`; `sunset`/`atardecer`/`pôr-do-sol`/`coucher`; `ocean`/`océano`/`oceano`/`océan`; `grape`/`uva`/`raisin`; `graphite`/`grafito`. Default `orange`.
 - A path to a `.zip` is the claude.ai export (`--chats PATH`).
 - Any other word is the name for the greeting (`--name`).
 
@@ -56,16 +56,16 @@ If `$ARGUMENTS` is empty, make **one** AskUserQuestion call with two questions, 
 | claude.ai chats | Adds your claude.ai conversations. Needs your data export; I guide you. |
 | Hide the cost | Does not show what your usage would cost at API prices. |
 
-**Question 2: color palette** (`multiSelect: false`). Put `jade` first as recommended:
+**Question 2: color palette** (`multiSelect: false`). Put `orange` first as recommended:
 
 | Option | Value | Description to show |
 |---|---|---|
+| Orange | `orange` | Bright orange and white. |
 | Jade | `jade` | Jade green with gold accents. |
-| Sunset | `sunset` | Coral and terracotta with amber accents. |
 | Ocean | `ocean` | Deep blue with turquoise accents. |
 | Grape | `grape` | Violet with pink accents. |
 
-If they type something else under "Other", use `graphite` when they mention gray, black or minimal; otherwise the closest of the five.
+If they type something else under "Other", use `sunset` when they mention coral, red or sunset, and `graphite` when they mention gray, black or minimal; otherwise the closest of the six.
 
 If they pick nothing in question 1, continue with Claude Code only. If `$ARGUMENTS` already has options, skip the menu.
 

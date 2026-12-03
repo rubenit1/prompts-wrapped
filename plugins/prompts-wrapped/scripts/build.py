@@ -4,7 +4,7 @@ Everything is computed on your machine from your local sessions (~/.claude/proje
 Only aggregate numbers are stored; no message text, paths or project names.
 
 Usage:
-  python3 -I build.py [--year 2026] [--lang en|es|pt|fr] [--theme jade|sunset|ocean|grape|graphite]
+  python3 -I build.py [--year 2026] [--lang en|es|pt|fr] [--theme orange|jade|sunset|ocean|grape|graphite]
                       [--name Ana] [--chats auto|PATH.zip] [--no-cost] [--video] [--no-open]
   python3 -I build.py --check-deps     check what the video and PNG card need
   python3 -I build.py --find-chats     look for the claude.ai data export in Downloads
@@ -28,7 +28,7 @@ sys.path.insert(0, str(HERE))
 import stats  # noqa: E402
 
 LANGS = ("en", "es", "pt", "fr")
-THEMES = ("jade", "sunset", "ocean", "grape", "graphite")
+THEMES = ("orange", "jade", "sunset", "ocean", "grape", "graphite")
 
 
 def find_chats():
@@ -87,7 +87,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--year", type=int, default=dt.date.today().year)
     ap.add_argument("--lang", choices=LANGS, help="story language (default: the browser's)")
-    ap.add_argument("--theme", choices=THEMES, default="jade", help="color palette")
+    ap.add_argument("--theme", choices=THEMES, default="orange", help="color palette")
     ap.add_argument("--name", help="name for the greeting (optional)")
     ap.add_argument("--chats", help="'auto' or path to the claude.ai data export zip (optional)")
     ap.add_argument("--no-cost", action="store_true", help="hide the API-price equivalent cost")
