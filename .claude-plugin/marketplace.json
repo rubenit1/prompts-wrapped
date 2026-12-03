@@ -1,0 +1,12 @@
+{
+  "name": "anio-en-prompts",
+  "description": "Tu año con Claude Code en una historia animada. Proyecto libre y no oficial.",
+  "owner": { "name": "Ruben" },
+  "plugins": [
+    {
+      "name": "anio-en-prompts",
+      "source": "./plugins/anio-en-prompts",
+      "description": "Comando /wrapped: tu resumen anual de Claude Code, contado en tu computadora."
+    }
+  ]
+}

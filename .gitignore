@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+stats.json
+stats.js
+*.mp4
+*.wav
