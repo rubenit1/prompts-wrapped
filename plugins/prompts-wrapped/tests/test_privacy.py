@@ -14,6 +14,11 @@ import sys
 import tempfile
 import zipfile
 
+# Windows consoles default to a legacy code page; keep symbols like ≈ and · from crashing output.
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 CANARIOS = ["CANARIO_MENSAJE_7731", "CANARIO_RUTA_4410", "CANARIO_PROYECTO_9902",
             "CANARIO_COMANDO_1187", "CANARIO_MCP_5523", "CANARIO_RESPUESTA_3306",
             "CANARIO_TITULO_CHAT_6610", "CANARIO_TEXTO_CHAT_2284", "CANARIO_ADJUNTO_8857",
@@ -41,7 +46,7 @@ def sesiones(cfg):
                 {"type": "tool_use", "name": "Bash", "input": {"command": "rm CANARIO_COMANDO_1187"}},
                 {"type": "tool_use", "name": "mcp__CANARIO_MCP_5523__run", "input": {}},
             ]})
-        + linea(type="user", timestamp=ts.format(2), message={"content": "otra vez"}))
+        + linea(type="user", timestamp=ts.format(2), message={"content": "otra vez"}), encoding="utf-8")
 
 
 def exportacion(path):
@@ -70,8 +75,8 @@ def main():
                             "--name", "CANARIO_NOMBRE_<script>", "--no-cost", "--no-open",
                             "--chats", str(tmp / "conversations-000.zip"), "--out", str(out)],
                            env=env, check=True, stdout=subprocess.DEVNULL)
-            texto = "".join((out / f).read_text() for f in ["stats.json", "stats.js", "index.html"])
-            datos = json.loads((out / "stats.json").read_text())
+            texto = "".join((out / f).read_text(encoding="utf-8") for f in ["stats.json", "stats.js", "index.html"])
+            datos = json.loads((out / "stats.json").read_text(encoding="utf-8"))
             fugas = [c for c in CANARIOS[:-1] if c in texto]
             if fugas:
                 sys.exit(f"FAIL ({lang}): user text leaked: {fugas}")

@@ -45,7 +45,7 @@ Claude muestra un menú con dos preguntas. Tus estadísticas de Claude Code se i
 
 ### 4. Mira tu historia
 
-Se abre en tu navegador. Avanza con clic o con la flecha derecha; retrocede con la flecha izquierda. Todo queda en `~/prompts-wrapped/AÑO/`:
+Se abre en tu navegador. Avanza con clic o con la flecha derecha; retrocede con la flecha izquierda. Todo queda en `~/prompts-wrapped/AÑO/` (en Windows, `%USERPROFILE%\prompts-wrapped\AÑO\`):
 
 | Archivo | Qué es |
 |---|---|
@@ -85,10 +85,22 @@ Inglés, español, portugués y francés. Cinco paletas: jade, atardecer, océan
 
 ## Requisitos
 
+Funciona en **Windows, macOS y Linux**.
+
 | Para | Necesitas |
 |---|---|
 | Historia en el navegador | Python 3.9 o superior |
-| Video y tarjeta PNG (opcional) | `ffmpeg` y `pip install playwright && playwright install chromium` |
+| Video y tarjeta PNG (opcional) | ffmpeg y Playwright con Chromium |
+
+No necesitas instalar nada a mano: si eliges el video, Claude revisa qué falta y lo instala con tu permiso. Si prefieres hacerlo tú:
+
+| Sistema | Python | ffmpeg | Playwright |
+|---|---|---|---|
+| Windows | [python.org](https://www.python.org/downloads/), marcando "Add python.exe to PATH" | `winget install Gyan.FFmpeg` | `py -3 -m pip install playwright` y luego `py -3 -m playwright install chromium` |
+| macOS | Viene con las herramientas de Xcode, o [python.org](https://www.python.org/downloads/) | `brew install ffmpeg` | `python3 -m pip install playwright` y luego `python3 -m playwright install chromium` |
+| Linux | Tu gestor de paquetes | `sudo apt install ffmpeg` | `python3 -m pip install playwright` y luego `python3 -m playwright install chromium` |
+
+En Windows, cierra y vuelve a abrir la terminal después de instalar ffmpeg para que se encuentre.
 
 ## Qué datos usa
 
@@ -102,7 +114,7 @@ Nunca guarda texto de tus mensajes, rutas, ni nombres de proyectos, archivos o c
 
 ### ¿Por qué sólo aparecen los últimos meses?
 
-Claude Code borra por defecto las sesiones de más de 30 días. Para tener tu año completo la próxima vez, sube `cleanupPeriodDays` en `~/.claude/settings.json`, por ejemplo a `400`.
+Claude Code borra por defecto las sesiones de más de 30 días. Para tener tu año completo la próxima vez, sube `cleanupPeriodDays` en `~/.claude/settings.json` (en Windows, `%USERPROFILE%\.claude\settings.json`), por ejemplo a `400`.
 
 ## Música
 

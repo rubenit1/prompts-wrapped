@@ -3,7 +3,7 @@ name: wrapped
 description: Builds the user's Claude Code year in review ("Prompts Wrapped") as an animated story in the browser, with an optional PNG card, video and claude.ai chat totals. In English, Spanish, Portuguese or French. Use it when the user asks for their wrapped, their year in review or their Claude Code stats.
 argument-hint: "[year] [video] [chats] [no-cost] [en|es|pt|fr] [palette] [name]"
 disable-model-invocation: true
-allowed-tools: Bash(python3 -I *) Bash(python -I *) Read AskUserQuestion
+allowed-tools: Bash(python3 -I *) Bash(python -I *) Bash(py -3 -I *) Read AskUserQuestion
 ---
 
 # Prompts Wrapped
@@ -19,6 +19,15 @@ Build the person's Claude Code year in review. Everything runs on their machine 
 ## Language
 
 Talk to the person in their language throughout: the language of their messages, or the one given in `$ARGUMENTS` (`en`, `es`, `pt`, `fr`). Pass it with `--lang`. If it is none of the four, use `--lang en` and keep talking in their language.
+
+## Python command
+
+All commands below are written with `PY`. Replace it with the command that works on this machine:
+
+- macOS and Linux: `python3`.
+- Windows: `python`. If that fails or opens the Microsoft Store, use `py -3`. Do not use `python3` on Windows: it is often a Store shortcut that does nothing.
+
+If none works, tell the person to install Python 3.9 or later from https://www.python.org/downloads/ (on Windows, ticking "Add python.exe to PATH") and stop.
 
 ## Steps
 
@@ -62,7 +71,7 @@ If they pick nothing in question 1, continue with Claude Code only. If `$ARGUMEN
 
 ### 3. If they chose claude.ai chats
 
-1. Look for the export: `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/build.py" --find-chats`.
+1. Look for the export: `PY -I "${CLAUDE_PLUGIN_ROOT}/scripts/build.py" --find-chats`.
 2. If it prints `chats: PATH`, use it with `--chats PATH`.
 3. If it prints `NOT FOUND`, explain briefly:
    - On claude.ai: **Settings → Privacy → Export data**. An email arrives within minutes.
@@ -75,21 +84,20 @@ If they pick nothing in question 1, continue with Claude Code only. If `$ARGUMEN
 
 ### 4. If they chose video and PNG
 
-1. Check: `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/build.py" --check-deps`.
+1. Check: `PY -I "${CLAUDE_PLUGIN_ROOT}/scripts/build.py" --check-deps`.
 2. If everything says `OK`, continue.
 3. If something says `MISSING`, show what is missing and the commands the script printed. Ask permission before installing anything; on a yes, run each command and check again.
+   - On Windows, ffmpeg installs with `winget install Gyan.FFmpeg`; after that, the terminal may need to be reopened for `ffmpeg` to be found. If `winget` is missing, point them to https://www.gyan.dev/ffmpeg/builds/ and continue without video.
    - On macOS without Homebrew, do not install it yourself: point them to https://brew.sh and continue without video.
    - If an install fails, continue without video. The browser story works anyway.
 
 ### 5. Build
 
 ```bash
-python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/build.py" --year YEAR --lang LANG --theme PALETTE [--name NAME] [--chats PATH] [--no-cost] [--video]
+PY -I "${CLAUDE_PLUGIN_ROOT}/scripts/build.py" --year YEAR --lang LANG --theme PALETTE [--name NAME] [--chats PATH] [--no-cost] [--video]
 ```
 
-On Windows, if `python3` does not exist, use `python`.
-
-If the script says no sessions were found, explain that Claude Code deletes sessions older than 30 days by default, and that raising `cleanupPeriodDays` in `~/.claude/settings.json` (for example to `400`) keeps the full year next time.
+If the script says no sessions were found, explain that Claude Code deletes sessions older than 30 days by default, and that raising `cleanupPeriodDays` in `~/.claude/settings.json` (on Windows, `%USERPROFILE%\.claude\settings.json`), for example to `400`, keeps the full year next time.
 
 ### 6. Reply
 
@@ -98,4 +106,4 @@ Short, in the person's language:
 - 3 or 4 highlights from what the script printed (without the cost if they hid it);
 - the output folder, and that it opened in their browser (click or right arrow to advance);
 - if there is a video, where `video.mp4` and `card.png` are, ready to share;
-- one line: free, unofficial project, not affiliated with Anthropic.
+- one line: free, unofficial project, not affiliated with Anthropic, at https://github.com/rubenit1/prompts-wrapped.

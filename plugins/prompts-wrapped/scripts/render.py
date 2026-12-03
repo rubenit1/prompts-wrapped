@@ -9,6 +9,11 @@ import shutil
 import subprocess
 import sys
 
+# Windows consoles default to a legacy code page; keep symbols like ≈ and · from crashing output.
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 FPS = 30
 HERE = pathlib.Path(__file__).parent
 

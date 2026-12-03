@@ -45,7 +45,7 @@ Claude shows a menu with two questions. Your Claude Code stats are always includ
 
 ### 4. Watch your story
 
-It opens in your browser. Click or press the right arrow key to advance, and the left arrow key to go back. Everything is saved in `~/prompts-wrapped/YEAR/`:
+It opens in your browser. Click or press the right arrow key to advance, and the left arrow key to go back. Everything is saved in `~/prompts-wrapped/YEAR/` (on Windows, `%USERPROFILE%\prompts-wrapped\YEAR\`):
 
 | File | What it is |
 |---|---|
@@ -85,10 +85,22 @@ English, Spanish, Portuguese and French. Five palettes: jade, sunset, ocean, gra
 
 ## Requirements
 
+Works on **Windows, macOS and Linux**.
+
 | For | You need |
 |---|---|
 | Browser story | Python 3.9 or later |
-| Video and PNG card (optional) | `ffmpeg` and `pip install playwright && playwright install chromium` |
+| Video and PNG card (optional) | ffmpeg and Playwright with Chromium |
+
+You don't need to install anything by hand: when you pick the video, Claude checks what is missing and installs it with your permission. If you prefer to do it yourself:
+
+| System | Python | ffmpeg | Playwright |
+|---|---|---|---|
+| Windows | [python.org](https://www.python.org/downloads/), ticking "Add python.exe to PATH" | `winget install Gyan.FFmpeg` | `py -3 -m pip install playwright` then `py -3 -m playwright install chromium` |
+| macOS | Comes with the Xcode tools, or [python.org](https://www.python.org/downloads/) | `brew install ffmpeg` | `python3 -m pip install playwright` then `python3 -m playwright install chromium` |
+| Linux | Your package manager | `sudo apt install ffmpeg` | `python3 -m pip install playwright` then `python3 -m playwright install chromium` |
+
+On Windows, reopen the terminal after installing ffmpeg so it is found.
 
 ## What data it uses
 
@@ -102,7 +114,7 @@ It never saves the text of your messages, paths, or project, file or connector n
 
 ### Why do only the last few months show up?
 
-By default Claude Code deletes sessions older than 30 days. To get your full year next time, raise `cleanupPeriodDays` in `~/.claude/settings.json`, for example to `400`.
+By default Claude Code deletes sessions older than 30 days. To get your full year next time, raise `cleanupPeriodDays` in `~/.claude/settings.json` (on Windows, `%USERPROFILE%\.claude\settings.json`), for example to `400`.
 
 ## Music
 

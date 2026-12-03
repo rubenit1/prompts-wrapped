@@ -10,6 +10,12 @@ import json
 import pathlib
 import argparse
 import zipfile
+import sys
+
+# Windows consoles default to a legacy code page; keep symbols like ≈ and · from crashing output.
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("zip")
@@ -17,7 +23,7 @@ ap.add_argument("--out", default=".")
 a = ap.parse_args()
 ZIP = pathlib.Path(a.zip).expanduser()
 OUT = pathlib.Path(a.out) / "stats.json"
-stats = json.loads(OUT.read_text())
+stats = json.loads(OUT.read_text(encoding="utf-8"))
 YEAR = stats["year"]
 
 
@@ -27,7 +33,7 @@ def when(s):
 
 with zipfile.ZipFile(ZIP) as z:
     name = next(n for n in z.namelist() if n.endswith("conversations.json"))
-    convs = json.loads(z.read(name))
+    convs = json.loads(z.read(name).decode("utf-8"))
 
 chats = msgs = words = files = longest = 0
 months, hours, days = collections.Counter(), collections.Counter(), set()
@@ -57,6 +63,6 @@ stats["chats"] = {
     "peakHour": max(hours, key=hours.get) if hours else None,
     "monthsHistogram": [months.get(m, 0) for m in range(1, 13)],
 }
-OUT.write_text(json.dumps(stats, indent=2, ensure_ascii=False))
-OUT.with_suffix(".js").write_text("window.STATS = " + json.dumps(stats, ensure_ascii=False) + ";\n")
+OUT.write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
+OUT.with_suffix(".js").write_text("window.STATS = " + json.dumps(stats, ensure_ascii=False) + ";\n", encoding="utf-8")
 print(json.dumps(stats["chats"], indent=2, ensure_ascii=False))

@@ -13,6 +13,11 @@ import argparse
 import os
 import sys
 
+# Windows consoles default to a legacy code page; keep symbols like ≈ and · from crashing output.
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = pathlib.Path(os.environ.get("CLAUDE_CONFIG_DIR", pathlib.Path.home() / ".claude")) / "projects"
 IDLE = dt.timedelta(minutes=30)  # a longer pause does not count as active time
 
@@ -235,8 +240,8 @@ def collect(YEAR, greet=None):
 def write(stats, out):
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "stats.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False))
-    (out / "stats.js").write_text("window.STATS = " + json.dumps(stats, ensure_ascii=False) + ";\n")
+    (out / "stats.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
+    (out / "stats.js").write_text("window.STATS = " + json.dumps(stats, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 
 def main():

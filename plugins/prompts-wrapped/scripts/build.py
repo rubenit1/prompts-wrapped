@@ -18,6 +18,11 @@ import sys
 import webbrowser
 import zipfile
 
+# Windows consoles default to a legacy code page; keep symbols like ≈ and · from crashing output.
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import stats  # noqa: E402
