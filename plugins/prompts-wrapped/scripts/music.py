@@ -1,7 +1,7 @@
-"""Música original para el wrapped, generada por código (sin muestras ni derechos de terceros).
+"""Original music for the wrapped, generated in code (no samples, no third-party rights).
 
-Lo-fi suave: acordes Fmaj7–Am7–Dm7–Bbmaj7 a 92 BPM, bajo, arpegio, bombo y hi-hat.
-Uso: python3 -I music.py SEGUNDOS salida.wav
+Soft lo-fi: Fmaj7–Am7–Dm7–Bbmaj7 chords at 92 BPM, bass, arpeggio, kick and hi-hat.
+Usage: python3 -I music.py SECONDS out.wav
 """
 import sys
 import wave
@@ -19,7 +19,7 @@ mix = np.zeros(n)
 rng = np.random.default_rng(7)
 
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-# Acordes (MIDI), un compás de 4 tiempos cada uno
+# Chords (MIDI), one 4-beat bar each
 CHORDS = [[53, 57, 60, 64], [57, 60, 64, 67], [50, 53, 57, 60], [46, 50, 53, 57]]
 BAR = 4 * BEAT
 
@@ -49,12 +49,12 @@ while bar * BAR < secs:
         note(s, BAR + 0.1, hz(m + 12), 0.05)
     note(s, BAR, hz(ch[0] - 12), 0.22, "bass")
     note(s + 2.5 * BEAT, 1.5 * BEAT, hz(ch[0] - 12), 0.14, "bass")
-    for k in range(8):  # arpegio en corcheas
+    for k in range(8):  # eighth-note arpeggio
         m = ch[[0, 2, 1, 3, 2, 1, 3, 2][k]] + 24
         note(s + k * BEAT / 2, BEAT / 2, hz(m), 0.06 if k % 2 else 0.09, "pluck")
     bar += 1
 
-# Batería: bombo en 1 y 3 (y "y" del 3), hi-hat en corcheas con swing
+# Drums: kick on 1 and 3 (and the "and" of 3), swung eighth-note hi-hat
 beat = 0
 while beat * BEAT < secs:
     s = beat * BEAT
@@ -62,7 +62,7 @@ while beat * BEAT < secs:
         a = int(s * SR); L = min(n - a, int(0.35 * SR))
         tt = np.arange(L) / SR
         mix[a:a + L] += 0.5 * np.sin(2 * np.pi * (50 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9)
-    if beat % 4 in (1, 3):  # golpe suave tipo rim
+    if beat % 4 in (1, 3):  # soft rim-like hit
         a = int(s * SR); L = min(n - a, int(0.12 * SR))
         mix[a:a + L] += 0.12 * rng.standard_normal(L) * np.exp(-np.arange(L) / SR * 35)
     for off in (0, 0.58):
@@ -71,7 +71,7 @@ while beat * BEAT < secs:
             mix[a:a + L] += 0.05 * rng.standard_normal(L) * np.exp(-np.arange(L) / SR * 90)
     beat += 1
 
-# Vinilo suave, fundido de entrada y salida, normalizado
+# Soft vinyl noise, fade in and out, normalized
 mix += 0.004 * rng.standard_normal(n)
 fade = np.minimum(1, t / 1.5) * np.minimum(1, (secs - t) / 3.0)
 mix *= fade
@@ -81,4 +81,4 @@ stereo = np.stack([mix, np.roll(mix, int(0.012 * SR))], axis=1)
 with wave.open(out, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((stereo * 32767).astype(np.int16).tobytes())
-print("listo:", out, f"{secs:.1f}s")
+print("done:", out, f"{secs:.1f}s")

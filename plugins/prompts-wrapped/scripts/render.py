@@ -1,8 +1,8 @@
-"""Opcional: exporta tu historia como video vertical MP4 (con música original) y la tarjeta como PNG.
+"""Optional: exports your story as a vertical MP4 video (with original music) and the card as a PNG.
 
-Necesita: ffmpeg y Playwright para Python con Chrome o Chromium
+Requires ffmpeg and Playwright for Python with Chrome or Chromium
 (pip install playwright && playwright install chromium).
-Uso: python3 render.py CARPETA_DEL_WRAPPED
+Usage: python3 render.py WRAPPED_FOLDER
 """
 import pathlib
 import shutil
@@ -19,17 +19,17 @@ def launch(p):
             return p.chromium.launch(headless=True, **kw)
         except Exception:
             continue
-    sys.exit("No encontré Chrome ni Chromium. Instala uno con: playwright install chromium")
+    sys.exit("Chrome or Chromium not found. Install one with: playwright install chromium")
 
 
 def main():
     out = pathlib.Path(sys.argv[1]).resolve()
     if not shutil.which("ffmpeg"):
-        sys.exit("Falta ffmpeg. En Mac: brew install ffmpeg · En Windows: winget install ffmpeg")
+        sys.exit("ffmpeg is missing. macOS: brew install ffmpeg · Windows: winget install Gyan.FFmpeg · Linux: sudo apt install ffmpeg")
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        sys.exit("Falta Playwright. Instálalo con: pip install playwright && playwright install chromium")
+        sys.exit("Playwright is missing. Install it with: pip install playwright && playwright install chromium")
 
     page_url = (out / "index.html").as_uri() + "?render"
     with sync_playwright() as p:
@@ -41,15 +41,15 @@ def main():
         durs = page.evaluate("window.SLIDE_SECS")
         stage = page.locator("#stage")
 
-        # Tarjeta final en PNG
+        # Final card as PNG
         last = len(durs) - 1
         page.evaluate(f"window.renderFrame({last}, 5, {durs[last]})")
-        (out / "tarjeta.png").write_bytes(stage.screenshot(type="png"))
-        print("listo: tarjeta.png", flush=True)
+        (out / "card.png").write_bytes(stage.screenshot(type="png"))
+        print("done: card.png", flush=True)
 
-        # Música original para la duración exacta
+        # Original music for the exact duration
         total = sum(durs)
-        music = out / "musica.wav"
+        music = out / "music.wav"
         subprocess.run([sys.executable, "-I", str(HERE / "music.py"), f"{total + 1:.1f}", str(music)], check=True)
 
         cmd = ["ffmpeg", "-v", "error", "-y",
@@ -73,8 +73,8 @@ def main():
     enc.wait()
     music.unlink(missing_ok=True)
     if enc.returncode:
-        sys.exit("ffmpeg falló al crear el video.")
-    print(f"listo: video.mp4 ({total:.0f} s)")
+        sys.exit("ffmpeg failed to create the video.")
+    print(f"done: video.mp4 ({total:.0f} s)")
 
 
 if __name__ == "__main__":

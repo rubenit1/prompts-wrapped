@@ -1,8 +1,8 @@
-"""Opcional: suma los totales de tus chats de claude.ai (exportación conversations-000.zip).
+"""Optional: adds the totals of your claude.ai chats (data export, conversations-000.zip).
 
-Sólo cuenta: conversaciones, mensajes, palabras, días, meses, horas y adjuntos.
-No guarda títulos, resúmenes ni texto de ningún mensaje.
-Uso: python3 -I chats.py ruta/conversations-000.zip --out carpeta-del-wrapped
+It only counts conversations, messages, words, days, months, hours and attachments.
+It never stores titles, summaries or the text of any message.
+Usage: python3 -I chats.py path/conversations-000.zip --out wrapped-folder
 """
 import collections
 import datetime as dt

@@ -1,81 +1,113 @@
-# Año en Prompts
+# Prompts Wrapped
 
-Tu año con Claude Code en una historia animada, una tarjeta para compartir y un video con música. Escribes `/wrapped` y listo.
+**English** · [Español](README.es.md)
 
-> **Proyecto libre y no oficial.** No está hecho, patrocinado ni avalado por Anthropic. "Claude" y "Claude Code" son marcas de Anthropic y aquí se mencionan sólo para describir con qué funciona.
+Your year with Claude Code as an animated story, a shareable card and a video with music. Type `/wrapped` and you're done.
 
-## Instalar
+> **Free, unofficial project.** It is not made, sponsored or endorsed by Anthropic. "Claude" and "Claude Code" are Anthropic trademarks, mentioned here only to describe what this works with.
 
-Dentro de Claude Code:
+<p align="center"><img src="docs/card.png" width="320" alt="Shareable Prompts Wrapped card"></p>
+
+![The story: greeting, messages, peak hour, favorite tools and the final card](docs/story.png)
+
+<sub>Screenshots use made-up demo data.</sub>
+
+## How to use
+
+### 1. Install the plugin
+
+Inside Claude Code, run these two commands:
 
 ```
-/plugin marketplace add rubenit1/anio-en-prompts
-/plugin install anio-en-prompts@anio-en-prompts
+/plugin marketplace add rubenit1/prompts-wrapped
+/plugin install prompts-wrapped@prompts-wrapped
 ```
 
-## Usar
+### 2. Type `/wrapped`
 
 ```
 /wrapped
 ```
 
-Sin argumentos, te muestra un menú para elegir qué incluir:
+If another plugin already uses `/wrapped`, type `/prompts-wrapped:wrapped`.
 
-- **Video y tarjeta PNG**: revisa si tienes ffmpeg y Playwright y, con tu permiso, los instala.
-- **Chats de claude.ai**: busca tu exportación en Descargas y, si no está, te explica cómo pedirla.
-- **Ocultar el costo**: no muestra el valor equivalente a precio de API.
-- **Paleta de colores**: jade, atardecer, océano, uva o grafito.
+### 3. Pick your options
 
-También puedes pasar todo de una vez:
+Claude shows a menu with two questions. Your Claude Code stats are always included.
 
-```
-/wrapped 2026 video chats sin-costo océano Ana
-```
+**What to include** (pick any):
 
-Si otro plugin ya usa `/wrapped`, escribe `/anio-en-prompts:wrapped`.
+- **Video and PNG card**: Claude checks whether you have ffmpeg and Playwright and, with your permission, installs them.
+- **claude.ai chats**: Claude looks for your data export in Downloads; if it is not there, it explains how to request it (see [below](#add-your-claudeai-chats)).
+- **Hide the cost**: does not show what your usage would cost at API prices.
 
-- Un año de 4 cifras elige el año (por defecto, el actual).
-- `es`, `en`, `pt` o `fr` elige el idioma; si no, se usa el tuyo.
-- `jade`, `atardecer`, `océano`, `uva` o `grafito` elige la paleta.
-- Cualquier otra palabra es el nombre del saludo.
+**Color palette** (pick one): jade, sunset, ocean, grape or graphite.
 
-La historia se abre en tu navegador. Avanza con clic o con la flecha derecha. Todo queda en `~/anio-en-prompts/AÑO/`.
+### 4. Watch your story
 
-**Idiomas:** español, inglés, portugués y francés.
+It opens in your browser. Click or press the right arrow key to advance, and the left arrow key to go back. Everything is saved in `~/prompts-wrapped/YEAR/`:
 
-### Requisitos
-
-| Para | Necesitas |
+| File | What it is |
 |---|---|
-| Historia en el navegador | Python 3.9 o superior |
-| Video y tarjeta PNG (opcional) | `ffmpeg` y `pip install playwright && playwright install chromium` |
+| `index.html` | The animated story. Open it again any time. |
+| `card.png` | The summary card, ready to post (if you chose video). |
+| `video.mp4` | A vertical video with original music (if you chose video). |
 
-## Qué datos usa
+### Skip the menu
 
-Sólo tus sesiones locales de Claude Code (`~/.claude/projects`). El script cuenta y guarda **números agregados**:
-
-- mensajes, sesiones, proyectos (sólo cuántos), horas activas, rachas, hora y día pico;
-- tokens y su valor equivalente a precio de API (no es lo que pagaste si tienes suscripción);
-- lenguajes por extensión de archivo, herramientas agrupadas por tipo, modelos usados.
-
-Nunca guarda texto de tus mensajes, rutas, nombres de proyectos, de archivos ni de conectores. Nada sale de tu computadora: no hay servidor, cuenta ni telemetría. La prueba `tests/test_privacidad.py` siembra textos "canario" en sesiones falsas y falla si alguno aparece en la salida.
-
-### ¿Y mis chats de claude.ai?
-
-Para eso existe el resumen oficial: **Configuración → Bienestar → Reflexión** en claude.ai. Si además quieres sumar tus totales al wrapped, exporta tus datos (Configuración → Privacidad → Exportar datos), guarda `conversations-000.zip` en Descargas y escribe:
+Pass everything at once, in any of the four languages:
 
 ```
-/wrapped chats
+/wrapped 2026 video chats no-cost ocean Ana
 ```
 
-### ¿Por qué sólo aparecen los últimos meses?
+- A 4-digit number picks the year (default: the current one).
+- `en`, `es`, `pt` or `fr` picks the language; otherwise yours is used.
+- `jade`, `sunset`, `ocean`, `grape` or `graphite` picks the palette.
+- Any other word is the name for the greeting.
 
-Claude Code borra por defecto las sesiones de más de 30 días. Para tener tu año completo la próxima vez, sube `cleanupPeriodDays` en `~/.claude/settings.json`, por ejemplo a `400`.
+### Add your claude.ai chats
 
-## Música
+1. On claude.ai, open **Settings → Privacy → Export data**.
+2. Wait for the email, usually a few minutes. The link **works only once**.
+3. Download `conversations-000.zip` to your **Downloads** folder. If the link gives you a small list of files, download the zip from that list.
+4. Run `/wrapped chats`.
 
-La música del video se genera con código en `scripts/music.py`, sin muestras ni pistas de terceros, así que puedes publicar tu video sin problemas de derechos.
+If you just want a summary of your chats without exporting anything, claude.ai has an official one: **Settings → Wellbeing → Reflect**.
 
-## Licencia
+## Languages and palettes
 
-Código bajo licencia MIT. Ver [LICENSE](LICENSE).
+English, Spanish, Portuguese and French. Five palettes: jade, sunset, ocean, grape and graphite.
+
+![The card in the five palettes](docs/palettes.png)
+
+![The same story in Spanish, Portuguese and French](docs/languages.png)
+
+## Requirements
+
+| For | You need |
+|---|---|
+| Browser story | Python 3.9 or later |
+| Video and PNG card (optional) | `ffmpeg` and `pip install playwright && playwright install chromium` |
+
+## What data it uses
+
+Only your local Claude Code sessions (`~/.claude/projects`). The script counts and saves **aggregate numbers**:
+
+- messages, sessions, projects (only how many), active hours, streaks, peak hour and day;
+- tokens and their API-price equivalent (not what you paid if you have a subscription);
+- languages by file extension, tools grouped by type, models used.
+
+It never saves the text of your messages, paths, or project, file or connector names. Nothing leaves your machine: no server, no account, no telemetry. The `tests/test_privacy.py` test plants "canary" strings in fake sessions and a fake claude.ai export, and fails if any of them shows up in the output.
+
+### Why do only the last few months show up?
+
+By default Claude Code deletes sessions older than 30 days. To get your full year next time, raise `cleanupPeriodDays` in `~/.claude/settings.json`, for example to `400`.
+
+## Music
+
+The video's music is generated in code in `scripts/music.py`, with no third-party samples or tracks, so you can post your video without copyright issues.
+
+## License
+
+Code under the MIT license. See [LICENSE](LICENSE).

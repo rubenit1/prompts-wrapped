@@ -1,0 +1,9 @@
+{
+  "name": "prompts-wrapped",
+  "displayName": "Prompts Wrapped",
+  "description": "Your year with Claude Code as an animated story, a shareable PNG card and a video with music. In English, Spanish, Portuguese and French. Everything is computed on your machine; not an official Anthropic product.",
+  "version": "0.2.0",
+  "author": { "name": "Ruben" },
+  "license": "MIT",
+  "keywords": ["wrapped", "year-in-review", "stats", "claude-code"]
+}

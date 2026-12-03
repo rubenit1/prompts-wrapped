@@ -1,10 +1,10 @@
-"""Prueba de privacidad: ningún texto del usuario puede aparecer en la salida.
+"""Privacy test: no user text may appear in the output.
 
-Crea sesiones falsas de Claude Code y una exportación falsa de claude.ai llenas de
-textos "canario" (mensajes, rutas, proyectos, comandos, herramientas MCP, títulos
-y adjuntos de chats). Corre build.py completo y revisa que ninguno llegue a
-stats.json, stats.js ni index.html, y que las opciones de idioma y costo se guarden.
-Uso: python3 -I tests/test_privacidad.py
+Creates fake Claude Code sessions and a fake claude.ai export full of "canary"
+strings (messages, paths, projects, commands, MCP tools, chat titles and
+attachments). Runs the full build.py and checks that none reaches stats.json,
+stats.js or index.html, and that the language and cost options are saved.
+Usage: python3 -I tests/test_privacy.py
 """
 import json
 import os
@@ -65,7 +65,7 @@ def main():
         exportacion(tmp / "conversations-000.zip")
         env = dict(os.environ, CLAUDE_CONFIG_DIR=str(cfg))
         for lang in ["es", "en", "pt", "fr"]:
-            out = tmp / f"salida-{lang}"
+            out = tmp / f"out-{lang}"
             subprocess.run([sys.executable, "-I", str(SCRIPTS / "build.py"), "--year", "2026", "--lang", lang,
                             "--name", "CANARIO_NOMBRE_<script>", "--no-cost", "--no-open",
                             "--chats", str(tmp / "conversations-000.zip"), "--out", str(out)],
@@ -74,13 +74,13 @@ def main():
             datos = json.loads((out / "stats.json").read_text())
             fugas = [c for c in CANARIOS[:-1] if c in texto]
             if fugas:
-                sys.exit(f"FALLA ({lang}): se filtró texto del usuario: {fugas}")
+                sys.exit(f"FAIL ({lang}): user text leaked: {fugas}")
             assert datos["prompts"] == 2, datos["prompts"]
             assert datos["topLanguages"][0][0] == "TypeScript"
             assert datos["lang"] == lang and datos["showCost"] is False
             ch = datos["chats"]
             assert (ch["conversations"], ch["messages"], ch["files"], ch["bestMonth"]) == (1, 1, 1, 3), ch
-    print("OK: ningún canario aparece en la salida (4 idiomas, con chats); conteos y opciones correctos.")
+    print("OK: no canary appears in the output (4 languages, with chats); counts and options are correct.")
 
 
 if __name__ == "__main__":

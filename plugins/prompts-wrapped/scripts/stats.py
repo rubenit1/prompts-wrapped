@@ -1,9 +1,9 @@
-"""Año en Prompts: lee tus sesiones locales de Claude Code y saca SOLO números agregados.
+"""Prompts Wrapped: reads your local Claude Code sessions and extracts ONLY aggregate numbers.
 
-No guarda texto de mensajes, nombres de proyectos, rutas, nombres de skills
-ni nada que identifique un proyecto. Nada sale de tu computadora.
+It never stores message text, project names, paths, skill names
+or anything that identifies a project. Nothing leaves your machine.
 
-Uso: python3 -I stats.py [--year 2026] [--name Ana] [--out carpeta]
+Usage: python3 -I stats.py [--year 2026] [--name Ana] [--out folder]
 """
 import collections
 import datetime as dt
@@ -14,9 +14,9 @@ import os
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CLAUDE_CONFIG_DIR", pathlib.Path.home() / ".claude")) / "projects"
-IDLE = dt.timedelta(minutes=30)  # una pausa más larga no cuenta como tiempo activo
+IDLE = dt.timedelta(minutes=30)  # a longer pause does not count as active time
 
-# Extensión -> lenguaje (sólo se cuenta la extensión, nunca la ruta)
+# Extension -> language (only the extension is counted, never the path)
 LANG = {
     ".cs": "C#", ".ts": "TypeScript", ".tsx": "TypeScript", ".js": "JavaScript", ".jsx": "JavaScript",
     ".mjs": "JavaScript", ".py": "Python", ".sql": "SQL", ".html": "HTML", ".css": "CSS", ".scss": "CSS",
@@ -26,15 +26,15 @@ LANG = {
     ".php": "PHP", ".rb": "Ruby", ".dart": "Dart", ".vue": "Vue", ".svelte": "Svelte", ".cbl": "COBOL",
     ".cob": "COBOL", ".cpy": "COBOL", ".ipynb": "Python",
 }
-# Herramientas agrupadas en claves neutras (la página las traduce); los conectores se agrupan para no revelar nada
+# Tools grouped under neutral keys (the page translates them); connectors are grouped so nothing is revealed
 FRIENDLY = {
     "Bash": "terminal", "Read": "read", "Edit": "edit", "Write": "write",
     "Grep": "search", "Glob": "search", "Agent": "agents", "Task": "agents",
     "WebSearch": "web", "WebFetch": "web", "Skill": "skills", "TodoWrite": "plan",
     "mcp__ccd_turn__update_plan": "plan", "NotebookEdit": "edit",
 }
-# Precio API por millón de tokens (USD): entrada, salida, lectura de caché.
-# Escritura de caché: 1.25x la entrada (5 min) o 2x (1 h). Fuente: tabla de precios de la API, nov 2026.
+# API price per million tokens (USD): input, output, cache read.
+# Cache write: 1.25x input (5 min) or 2x (1 h). Source: API pricing table, Nov 2026.
 PRICES = {
     "claude-fable-5-2": (8, 40, .20), "claude-fable-5-1": (10, 50, .25), "claude-fable-5": (10, 50, 1),
     "claude-opus-5-5": (4, 20, .20), "claude-opus-5": (5, 25, .50), "claude-opus-4-8": (5, 25, .50),
@@ -45,7 +45,7 @@ PRICES = {
 
 
 def price_of(model):
-    """Busca el precio por prefijo más largo (ignora sufijos como [1m] o fechas)."""
+    """Find the price by longest prefix (ignores suffixes such as [1m] or dates)."""
     m = (model or "").lower()
     best = max((k for k in PRICES if m.startswith(k)), key=len, default=None)
     return PRICES.get(best)
@@ -86,7 +86,7 @@ def model_name(m):
 
 
 def is_prompt(d):
-    """Mensaje que escribió la persona (no resultados de herramientas ni mensajes internos)."""
+    """A message the person typed (not tool results or internal messages)."""
     if d.get("type") != "user" or d.get("isMeta") or d.get("isSidechain"):
         return False
     c = (d.get("message") or {}).get("content")
@@ -164,22 +164,22 @@ def collect(YEAR, greet=None):
                         lang = LANG.get(path.suffix.lower())
                         if lang:
                             langs[lang] += 1
-                        files_touched.add(hash(inp["file_path"]))  # sólo para contar distintos
+                        files_touched.add(hash(inp["file_path"]))  # only to count distinct ones
                         body = inp.get("content") or inp.get("new_string") or ""
                         lines_written += body.count("\n") + (1 if body else 0)
         if not stamps or s_prompts == 0:
             continue
-        projects.add(hash(f.parent.name))  # sólo para contar distintos
+        projects.add(hash(f.parent.name))  # only to count distinct ones
         stamps.sort()
         active = sum(((b - a) for a, b in zip(stamps, stamps[1:]) if b - a < IDLE), dt.timedelta())
         sessions.append({"start": stamps[0], "active": active, "prompts": s_prompts})
 
     if not sessions:
-        sys.exit(f"No encontré sesiones de Claude Code de {YEAR} en {ROOT}.\n"
-                 "Claude Code borra por defecto las sesiones de más de 30 días "
-                 "(ajuste cleanupPeriodDays en settings.json).")
+        sys.exit(f"No Claude Code sessions from {YEAR} found in {ROOT}.\n"
+                 "By default Claude Code deletes sessions older than 30 days "
+                 "(setting cleanupPeriodDays in settings.json).")
 
-    # racha más larga de días seguidos
+    # longest streak of consecutive days
     ds = sorted(days)
     best = cur = 1
     for a, b in zip(ds, ds[1:]):
@@ -212,7 +212,7 @@ def collect(YEAR, greet=None):
         "longestSessionHours": round(longest["active"].total_seconds() / 3600, 1),
         "busiestDay": {"date": max(days, key=days.get).isoformat(), "prompts": max(days.values())},
         "bestMonth": max(months, key=months.get),  # 1-12
-        "bestWeekday": max(weekdays, key=weekdays.get),  # 0 = lunes
+        "bestWeekday": max(weekdays, key=weekdays.get),  # 0 = Monday
         "peakHour": peak_hour,
         "nightOwlPct": round(100 * night / prompts),
         "hoursHistogram": [hours.get(h, 0) for h in range(24)],
@@ -242,7 +242,7 @@ def write(stats, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--year", type=int, default=dt.date.today().year)
-    ap.add_argument("--name", help="nombre para el saludo (opcional)")
+    ap.add_argument("--name", help="name for the greeting (optional)")
     ap.add_argument("--out", default=".")
     a = ap.parse_args()
     stats = collect(a.year, a.name)

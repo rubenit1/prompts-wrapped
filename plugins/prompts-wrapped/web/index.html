@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="es"><head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Año en Prompts</title>
+<title>Prompts Wrapped</title>
 <style>
 :root {
   --cream: #F4F1EA; --red: #2F7D6D; --deep: #1D4E45; --dark: #15181A; --pink: #F2C14E; --sand: #E6E0D4;
@@ -17,7 +17,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 .stage { position: relative; width: min(100vw, calc(100vh * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 22px; container-type: inline-size; }
 @media (max-width: 500px) { .stage { border-radius: 0; } }
 
-/* barras de progreso */
+/* progress bars */
 .bars { position: absolute; z-index: 5; top: 3cqw; left: 4cqw; right: 4cqw; display: flex; gap: 1.2cqw; }
 .bars i { flex: 1; height: .8cqw; border-radius: 1cqw; background: rgba(0,0,0,.18); overflow: hidden; }
 .bars i b { display: block; height: 100%; width: 0; background: currentColor; }
@@ -44,17 +44,17 @@ body { display: grid; place-items: center; overflow: hidden; }
 .grow { flex: 1; }
 .foot { font: 500 3.4cqw/1.4 var(--sans); opacity: .8; }
 
-/* entradas animadas: cada .a entra con su retraso --d */
+/* animated entrances: each .a enters after its --d delay */
 .slide.on .a { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
 @keyframes rise { from { opacity: 0; transform: translateY(6cqw); } to { opacity: 1; transform: none; } }
 .slide.on .pop { animation: pop .8s cubic-bezier(.3,1.6,.5,1) both; animation-delay: var(--d, 0s); }
 @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 
-/* esferas decorativas */
+/* decorative orbs */
 .orb { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--orbHi), var(--red) 55%, var(--orbLo)); animation: float 6s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-3cqw); } }
 
-/* barras de horas / meses */
+/* hour / month bars */
 .hist { display: flex; align-items: flex-end; gap: .9cqw; height: 34cqw; margin-top: 6cqw; }
 .hist i { flex: 1; background: rgba(255,255,255,.35); border-radius: .6cqw .6cqw 0 0; transform-origin: bottom; }
 .slide.on .hist i { animation: barup .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.5s + var(--i) * 25ms); }
@@ -62,7 +62,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 .hist i.peak { background: #fff; }
 .axis { display: flex; justify-content: space-between; font: 500 2.8cqw var(--mono); opacity: .75; margin-top: 1.6cqw; }
 
-/* listas tipo ranking */
+/* ranking lists */
 .rank { list-style: none; padding: 0; margin-top: 6cqw; display: grid; gap: 3.4cqw; }
 .rank li { display: grid; grid-template-columns: 7cqw 1fr auto; align-items: baseline; font: 700 6.4cqw var(--sans); }
 .rank li span:first-child { font: 600 3.6cqw var(--mono); opacity: .6; }
@@ -74,7 +74,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 .slide.on .meter b { animation: grow 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, .6s); }
 @keyframes grow { from { transform: scaleX(0); } }
 
-/* tarjeta final (bento) */
+/* final card (bento) */
 .card { position: absolute; inset: 0; padding: 16cqw 5cqw 5cqw; display: grid; gap: 2.4cqw; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto 1.25fr 1fr 1fr auto; background: var(--dark); }
 .tile { border-radius: 4cqw; padding: 3.6cqw; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .tile .k { font: 600 2.6cqw var(--mono); letter-spacing: .12em; text-transform: uppercase; }
@@ -96,7 +96,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 .langs i { display: inline-block; width: 2.4cqw; height: 2.4cqw; border-radius: .6cqw; margin-right: 1cqw; vertical-align: -.3cqw; }
 .cardfoot { grid-column: 1 / 4; display: flex; justify-content: space-between; color: var(--cream); font: 600 2.5cqw var(--mono); letter-spacing: .06em; opacity: .8; padding: 0 1cqw; gap: 2cqw; white-space: nowrap; }
 
-/* mascota: robot propio con cara de pantalla (diseño original, sin logos) */
+/* mascot: our own robot with a screen face (original design, no logos) */
 .bot { display: block; overflow: visible; animation: bob 3.2s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-2.2cqw); } }
 .bot .face { fill: #FAF6EE; filter: drop-shadow(0 0 1.6px #fff) drop-shadow(0 0 4px rgba(255,236,214,.9)); }
@@ -120,19 +120,19 @@ body { display: grid; place-items: center; overflow: hidden; }
 <body>
 <main class="stage" id="stage" aria-live="polite">
   <div class="bars" id="bars"></div>
-  <div class="brand" id="brand"><span id="brandName">Año en Prompts</span><span id="yr"></span></div>
+  <div class="brand" id="brand"><span id="brandName">Prompts Wrapped</span><span id="yr"></span></div>
   <div id="slides"></div>
-  <div class="nav" id="nav"><button aria-label="Anterior" id="prev"></button><button aria-label="Siguiente" id="next"></button></div>
+  <div class="nav" id="nav"><button aria-label="Previous" id="prev"></button><button aria-label="Next" id="next"></button></div>
 </main>
 <script src="stats.js"></script>
 <script>
 const S = window.STATS;
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-// ---------- Idiomas: es, en, pt, fr ----------
+// ---------- Languages: en, es, pt, fr ----------
 const I18N = {
   es: {
-    loc: 'es-419', brand: 'Año en Prompts', unofficial: 'no oficial', prev: 'Anterior', next: 'Siguiente',
+    loc: 'es-419', brand: 'Prompts Wrapped', unofficial: 'no oficial', prev: 'Anterior', next: 'Siguiente',
     hello: '¡Hola!', helloName: 'Hola,', intro: 'Trabajaste mucho con Claude este año.<br>Vamos a rebobinarlo.',
     since: d => `Claude Code · desde el ${d}`,
     msgsK: 'Mensajes que escribiste', msgsSub: (s, p) => `mensajes en ${s} sesiones y ${p} proyectos.`,
@@ -162,7 +162,7 @@ const I18N = {
     cLines: 'líneas', cFiles: 'archivos', cSessions: 'sesiones', sinceShort: d => `desde ${d}`,
   },
   en: {
-    loc: 'en-US', brand: 'Year in Prompts', unofficial: 'unofficial', prev: 'Previous', next: 'Next',
+    loc: 'en-US', brand: 'Prompts Wrapped', unofficial: 'unofficial', prev: 'Previous', next: 'Next',
     hello: 'Hi there!', helloName: 'Hi,', intro: 'You did a lot with Claude this year.<br>Let’s rewind.',
     since: d => `Claude Code · since ${d}`,
     msgsK: 'Messages you wrote', msgsSub: (s, p) => `messages across ${s} sessions and ${p} projects.`,
@@ -192,7 +192,7 @@ const I18N = {
     cLines: 'lines', cFiles: 'files', cSessions: 'sessions', sinceShort: d => `since ${d}`,
   },
   pt: {
-    loc: 'pt-BR', hour: h => `${h}h`, brand: 'Ano em Prompts', unofficial: 'não oficial', prev: 'Anterior', next: 'Próximo',
+    loc: 'pt-BR', hour: h => `${h}h`, brand: 'Prompts Wrapped', unofficial: 'não oficial', prev: 'Anterior', next: 'Próximo',
     hello: 'Olá!', helloName: 'Olá,', intro: 'Você trabalhou muito com o Claude este ano.<br>Vamos rebobinar.',
     since: d => `Claude Code · desde ${d}`,
     msgsK: 'Mensagens que você escreveu', msgsSub: (s, p) => `mensagens em ${s} sessões e ${p} projetos.`,
@@ -222,7 +222,7 @@ const I18N = {
     cLines: 'linhas', cFiles: 'arquivos', cSessions: 'sessões', sinceShort: d => `desde ${d}`,
   },
   fr: {
-    loc: 'fr-FR', brand: 'Année en Prompts', unofficial: 'non officiel', prev: 'Précédent', next: 'Suivant',
+    loc: 'fr-FR', brand: 'Prompts Wrapped', unofficial: 'non officiel', prev: 'Précédent', next: 'Suivant',
     hello: 'Bonjour !', helloName: 'Bonjour,', intro: 'Tu as beaucoup travaillé avec Claude cette année.<br>On rembobine.',
     since: d => `Claude Code · depuis le ${d}`,
     msgsK: 'Messages que tu as écrits', msgsSub: (s, p) => `messages sur ${s} sessions et ${p} projets.`,
@@ -252,7 +252,7 @@ const I18N = {
     cLines: 'lignes', cFiles: 'fichiers', cSessions: 'sessions', sinceShort: d => `depuis le ${d}`,
   },
 };
-// ---------- Paletas predefinidas ----------
+// ---------- Predefined palettes ----------
 const THEMES = {
   jade:     { cream: '#F4F1EA', red: '#2F7D6D', deep: '#1D4E45', dark: '#15181A', pink: '#F2C14E', glow: '#4FA391', orbHi: '#9FD4C6', orbLo: '#123630', extra: '#E07A5F' },
   sunset:   { cream: '#FBF1E6', red: '#D9573B', deep: '#8E2C1D', dark: '#1E1412', pink: '#F6B94A', glow: '#F08A5D', orbHi: '#FFD0B0', orbLo: '#5A1A10', extra: '#6C8EAD' },
@@ -283,7 +283,7 @@ const dateLong = iso => new Date(iso + 'T12:00:00').toLocaleDateString(LOC, { da
 const dateShort = iso => new Date(iso + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' });
 const monthName = m => cap(new Date(2000, m - 1, 15).toLocaleDateString(LOC, { month: 'long' }));
 const monthShort = m => new Date(2000, m - 1, 15).toLocaleDateString(LOC, { month: 'short' }).replace('.', '').toUpperCase();
-const weekdayName = d => cap(new Date(2024, 0, 1 + d).toLocaleDateString(LOC, { weekday: 'long' }));  // 1 ene 2024 fue lunes
+const weekdayName = d => cap(new Date(2024, 0, 1 + d).toLocaleDateString(LOC, { weekday: 'long' }));  // Jan 1, 2024 was a Monday
 const showCost = S.showCost !== false && S.costUSD != null;
 const sinceLabel = dateLong(S.since);
 const busiest = dateLong(S.busiestDay.date);
@@ -302,7 +302,7 @@ document.getElementById('brandName').textContent = T.brand;
 document.getElementById('prev').setAttribute('aria-label', T.prev);
 document.getElementById('next').setAttribute('aria-label', T.next);
 
-// Mascota: expresiones happy | wow | wink | cool | sleepy
+// Mascot: expressions happy | wow | wink | cool | sleepy
 function bot(expr = 'happy', opts = '') {
   const F = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
   const eyes = {
@@ -337,7 +337,7 @@ function bot(expr = 'happy', opts = '') {
   </svg>`;
 }
 
-// Cada diapositiva: [clase de fondo, color de barras, segundos, html]
+// Each slide: [background class, bar color, seconds, html]
 const slides = [
   ['cream', 'var(--dark)', 4.5, `
     <span class="orb" style="width:6cqw;height:6cqw;top:30cqw;left:12cqw"></span>
@@ -427,7 +427,7 @@ const slides = [
     </div>`],
 ];
 
-// Chats de claude.ai (sólo si se corrió chats.py con la exportación)
+// claude.ai chats (only if chats.py ran with the export)
 if (C && C.messages) {
   const mMax = Math.max(...C.monthsHistogram), best = C.monthsHistogram.indexOf(mMax);
   slides.splice(2, 0, ['dark', 'var(--cream)', 5.5, `
@@ -477,7 +477,7 @@ function go(i) {
 document.getElementById('next').onclick = () => go(cur + 1);
 document.getElementById('prev').onclick = () => go(cur - 1);
 addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
-// Modo video: dibuja la diapositiva i en el segundo ts, con todas las animaciones congeladas en ese instante
+// Video mode: draws slide i at second ts, with every animation frozen at that instant
 window.renderFrame = (i, ts, dur) => {
   if (cur !== i) go(i);
   marks[i].style.setProperty('--dur', dur + 's');

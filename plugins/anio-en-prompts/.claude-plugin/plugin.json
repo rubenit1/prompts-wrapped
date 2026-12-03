@@ -1,9 +1,0 @@
-{
-  "name": "anio-en-prompts",
-  "displayName": "Año en Prompts",
-  "description": "Tu año con Claude Code en una historia animada, tarjeta PNG y video con música. Todo se calcula en tu computadora; no es un producto oficial de Anthropic.",
-  "version": "0.1.0",
-  "author": { "name": "Ruben" },
-  "license": "MIT",
-  "keywords": ["wrapped", "resumen", "estadisticas", "claude-code"]
-}
